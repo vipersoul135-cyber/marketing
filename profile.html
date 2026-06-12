@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Profile - SupplyLink</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <a href="dashboard.html" style="color: #fff;"><ion-icon name="arrow-back-outline"></ion-icon></a>
+      <span>My Profile</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card" style="text-align: center;">
+      <div style="font-size: 5rem; margin-bottom: 15px;">👤</div>
+      <h2 id="profile-name">User Name</h2>
+      <p id="profile-role"
+        style="color: var(--accent-color); font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">Role</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom: 15px;">Login Credentials</h3>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-secondary);">Username:</span>
+          <strong id="cred-username">--</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-secondary);">Password:</span>
+          <strong id="cred-password">--</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom: 15px;">Account Settings</h3>
+      <div style="display: flex; flex-direction: column; gap: 15px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Notification</span>
+          <ion-icon name="toggle" style="font-size: 2rem; color: var(--accent-color);"></ion-icon>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Dark Mode</span>
+          <ion-icon name="toggle" style="font-size: 2rem; color: var(--accent-color);"></ion-icon>
+        </div>
+        <button class="btn btn-secondary" onclick="Auth.logout()">Logout Account</button>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="nav-item">
+      <ion-icon name="home-outline" class="nav-icon"></ion-icon>
+      <span>Home</span>
+    </a>
+    <a href="shop.html" class="nav-item">
+      <ion-icon name="storefront-outline" class="nav-icon"></ion-icon>
+      <span>Shop</span>
+    </a>
+    <a href="cart.html" class="nav-item">
+      <ion-icon name="cart-outline" class="nav-icon"></ion-icon>
+      <span>Cart <span class="cart-count"></span></span>
+    </a>
+    <a href="profile.html" class="nav-item active">
+      <ion-icon name="person" class="nav-icon"></ion-icon>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="auth.js"></script>
+  <script src="products.js"></script>
+  <script src="cart-logic.js"></script>
+  <script src="orders-logic.js"></script>
+  <script src="supplylink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = Auth.getCurrentUser();
+      if (user) {
+        document.getElementById('profile-name').innerText = user.name;
+        document.getElementById('profile-role').innerText = user.role;
+        document.getElementById('cred-username').innerText = user.username;
+        document.getElementById('cred-password').innerText = user.password;
+      }
+    });
+  </script>
+</body>
+
+</html>

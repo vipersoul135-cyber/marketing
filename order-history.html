@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>My Orders - SupplyLink</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <a href="dashboard.html" style="color: #fff;"><ion-icon name="arrow-back-outline"></ion-icon></a>
+      <span>My Orders</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="order-list">
+      <!-- Orders will be rendered here -->
+    </div>
+
+    <div id="no-orders" style="text-align: center; margin-top: 100px; display: none;">
+      <ion-icon name="receipt-outline" style="font-size: 5rem; color: var(--text-secondary);"></ion-icon>
+      <h3 style="margin-top: 20px;">No orders found</h3>
+      <a href="shop.html" class="btn btn-secondary" style="margin-top: 20px;">Place Your First Order</a>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="nav-item">
+      <ion-icon name="home-outline" class="nav-icon"></ion-icon>
+      <span>Home</span>
+    </a>
+    <a href="shop.html" class="nav-item">
+      <ion-icon name="storefront-outline" class="nav-icon"></ion-icon>
+      <span>Shop</span>
+    </a>
+    <a href="order-history.html" class="nav-item active">
+      <ion-icon name="receipt" class="nav-icon"></ion-icon>
+      <span>Orders</span>
+    </a>
+    <a href="profile.html" class="nav-item">
+      <ion-icon name="person-outline" class="nav-icon"></ion-icon>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="auth.js"></script>
+  <script src="products.js"></script>
+  <script src="cart-logic.js"></script>
+  <script src="orders-logic.js"></script>
+  <script src="supplylink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const list = document.getElementById('order-list');
+      const empty = document.getElementById('no-orders');
+      const userOrders = Orders.getUserOrders();
+
+      if (userOrders.length === 0) {
+        empty.style.display = 'block';
+      } else {
+        list.innerHTML = userOrders.reverse().map(o => `
+          <div class="card" style="border-left: 4px solid var(--accent-color);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+              <strong style="color: var(--accent-color);">${o.id}</strong>
+              <span class="badge badge-${o.status.toLowerCase()}">${o.status}</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">${o.date}</p>
+            <hr style="margin: 10px 0; border: none; border-top: 1px solid rgba(255,255,255,0.05);">
+            <p style="font-size: 0.9rem;">${o.items.length} Items - <strong>₹${o.total}</strong></p>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

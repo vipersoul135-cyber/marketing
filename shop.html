@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Shop - SupplyLink</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <a href="dashboard.html" style="color: #fff;"><ion-icon name="arrow-back-outline"></ion-icon></a>
+      <span>Categories</span>
+    </div>
+    <a href="cart.html" style="position: relative; color: #fff;">
+      <ion-icon name="cart" style="font-size: 1.8rem;"></ion-icon>
+      <span class="cart-count" style="position: absolute; top: -5px; right: -8px; font-size: 0.75rem; background: var(--accent-color); color: white; padding: 2px 6px; border-radius: 10px; font-weight: bold;"></span>
+    </a>
+  </header>
+
+  <main class="container">
+    <h2 style="margin-bottom: 25px;">Product Catalog</h2>
+
+    <div class="category-grid">
+      <a href="vegetables.html" class="card category-card">
+        <div class="category-icon">🥦</div>
+        <strong>Vegetables</strong>
+        <p style="font-size: 0.7rem; color: var(--text-secondary);">Fresh Farm Picks</p>
+      </a>
+      <a href="masala.html" class="card category-card">
+        <div class="category-icon">🧂</div>
+        <strong>Masala</strong>
+        <p style="font-size: 0.7rem; color: var(--text-secondary);">Spices & Powders</p>
+      </a>
+      <a href="biscuits.html" class="card category-card">
+        <div class="category-icon">🍪</div>
+        <strong>Biscuits</strong>
+        <p style="font-size: 0.7rem; color: var(--text-secondary);">Sweet & Savory</p>
+      </a>
+      <a href="chips.html" class="card category-card">
+        <div class="category-icon">🥨</div>
+        <strong>Chips</strong>
+        <p style="font-size: 0.7rem; color: var(--text-secondary);">Crunchy Snacks</p>
+      </a>
+      <a href="drinks.html" class="card category-card">
+        <div class="category-icon">🥤</div>
+        <strong>Soft Drinks</strong>
+        <p style="font-size: 0.7rem; color: var(--text-secondary);">Cold Beverages</p>
+      </a>
+      <a href="fruits.html" class="card category-card">
+        <div class="category-icon">🍎</div>
+        <strong>Fruits</strong>
+        <p style="font-size: 0.7rem; color: var(--text-secondary);">Fresh & Juicy</p>
+      </a>
+      <a href="groceries.html" class="card category-card">
+        <div class="category-icon">🌾</div>
+        <strong>Groceries</strong>
+        <p style="font-size: 0.7rem; color: var(--text-secondary);">Daily Staples</p>
+      </a>
+      <a href="tamil-nadu.html" class="card category-card">
+        <div class="category-icon">🛕</div>
+        <strong>Tamil Nadu</strong>
+        <p style="font-size: 0.7rem; color: var(--text-secondary);">Local Specials</p>
+      </a>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="nav-item">
+      <ion-icon name="home-outline" class="nav-icon"></ion-icon>
+      <span>Home</span>
+    </a>
+    <a href="shop.html" class="nav-item active">
+      <ion-icon name="storefront" class="nav-icon"></ion-icon>
+      <span>Shop</span>
+    </a>
+    <a href="cart.html" class="nav-item">
+      <ion-icon name="cart-outline" class="nav-icon"></ion-icon>
+      <span>Cart <span class="cart-count"></span></span>
+    </a>
+    <a href="profile.html" class="nav-item">
+      <ion-icon name="person-outline" class="nav-icon"></ion-icon>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="auth.js"></script>
+  <script src="products.js"></script>
+  <script src="cart-logic.js"></script>
+  <script src="orders-logic.js"></script>
+  <script src="supplylink.js"></script>
+</body>
+</html>
